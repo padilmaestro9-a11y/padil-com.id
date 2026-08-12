@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>PADIL OFFICIAL IDENTITY</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas,monospace;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    background:#000;
+
+    color:#00ffcc;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+/* =========================
+   MATRIX
+========================= */
+
+canvas{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-1;
+
+}
+
+
+/* =========================
+   BOX
+========================= */
+
+.box{
+
+    width:90%;
+
+    max-width:700px;
+
+    max-height:95vh;
+
+    overflow-y:auto;
+
+    text-align:center;
+
+    border:2px solid #00ffcc;
+
+    padding:35px;
+
+    border-radius:15px;
+
+    background:rgba(0,0,0,.72);
+
+    box-shadow:
+
+        0 0 15px #00ffcc,
+        0 0 30px #00ffcc;
+
+}
+
+
+/* Scrollbar */
+
+.box::-webkit-scrollbar{
+
+    width:5px;
+
+}
+
+.box::-webkit-scrollbar-thumb{
+
+    background:#00ffcc;
+
+    border-radius:10px;
+
+}
+
+
+/* =========================
+   FOTO
+========================= */
+
+.avatar{
+
+    width:130px;
+
+    height:130px;
+
+    border-radius:50%;
+
+    border:3px solid #00ffcc;
+
+    object-fit:cover;
+
+    box-shadow:
+
+        0 0 10px #00ffcc,
+        0 0 25px #00ffcc;
+
+}
+
+
+/* =========================
+   NAMA
+========================= */
+
+.glitch{
+
+    font-size:42px;
+
+    margin:20px 0 10px;
+
+    color:#fff;
+
+    text-shadow:
+
+        2px 2px #ff0066,
+        -2px -2px #00ffff;
+
+    animation:
+
+        glitch .3s infinite alternate;
+
+}
+
+
+@keyframes glitch{
+
+    from{
+
+        transform:translateX(-2px);
+
+    }
+
+    to{
+
+        transform:translateX(2px);
+
+    }
+
+}
+
+
+/* =========================
+   WELCOME
+========================= */
+
+.welcome{
+
+    margin:8px 0 20px;
+
+    color:#00ffcc;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    text-shadow:
+
+        0 0 5px #00ffcc,
+        0 0 10px #00ffcc,
+        0 0 20px #00ffcc,
+        0 0 35px #00ffcc;
+
+}
+
+
+/* =========================
+   ACCESS
+========================= */
+
+#typing{
+
+    color:#00ffcc;
+
+    font-size:13px;
+
+    margin-bottom:10px;
+
+    min-height:20px;
+
+    text-shadow:
+
+        0 0 5px #00ffcc,
+        0 0 10px #00ffcc;
+
+}
+
+
+/* =========================
+   SYSTEM ONLINE
+========================= */
+
+.online-status{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin:10px 0 15px;
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+    font-weight:bold;
+
+}
+
+
+#onlineDot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#00ffcc;
+
+    box-shadow:
+
+        0 0 5px #00ffcc,
+        0 0 15px #00ffcc,
+        0 0 25px #00ffcc;
+
+    animation:pulseOnline 1s infinite;
+
+}
+
+
+@keyframes pulseOnline{
+
+    0%,100%{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        opacity:.4;
+
+        transform:scale(.7);
+
+    }
+
+}
+
+
+/* =========================
+   JAM
+========================= */
+
+.clock-box{
+
+    margin:20px 0;
+
+    padding:15px 10px;
+
+    border-top:1px solid #00ffcc55;
+
+    border-bottom:1px solid #00ffcc55;
+
+    background:#00ffcc08;
+
+}
+
+
+.clock-title{
+
+    color:#008f80;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+
+    margin-bottom:7px;
+
+}
+
+
+#clock{
+
+    color:#fff;
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    letter-spacing:5px;
+
+    text-shadow:
+
+        0 0 5px #00ffcc,
+        0 0 10px #00ffcc,
+        0 0 20px #00ffcc,
+        0 0 40px #00ffcc;
+
+}
+
+
+#date{
+
+    margin-top:7px;
+
+    color:#00ffcc;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    text-shadow:
+
+        0 0 8px #00ffcc;
+
+}
+
+
+/* =========================
+   INFO
+========================= */
+
+.info{
+
+    text-align:left;
+
+    margin-top:20px;
+
+    line-height:2;
+
+}
+
+
+.info p{
+
+    padding:3px 5px;
+
+    transition:.3s;
+
+}
+
+
+.info p:hover{
+
+    color:#fff;
+
+    background:#00ffcc10;
+
+    text-shadow:
+
+        0 0 8px #00ffcc;
+
+    transform:translateX(5px);
+
+}
+
+
+/* =========================
+   STATUS IDENTITY
+========================= */
+
+#identityStatus{
+
+    color:#00ffcc;
+
+    font-weight:bold;
+
+    text-shadow:
+
+        0 0 5px #00ffcc,
+        0 0 10px #00ffcc;
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+
+    margin-top:25px;
+
+    padding:12px 28px;
+
+    background:transparent;
+
+    border:2px solid #00ffcc;
+
+    color:#00ffcc;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+
+        0 0 8px #00ffcc55;
+
+}
+
+
+button:hover{
+
+    background:#00ffcc;
+
+    color:#000;
+
+    box-shadow:
+
+        0 0 15px #00ffcc,
+        0 0 30px #00ffcc;
+
+}
+
+
+/* =========================
+   SOCIAL
+========================= */
+
+.social{
+
+    margin-top:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+
+.social a{
+
+    text-decoration:none;
+
+    color:#00ffcc;
+
+    border:2px solid #00ffcc;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+    transition:.3s;
+
+    box-shadow:
+
+        0 0 10px #00ffcc;
+
+}
+
+
+.social a:hover{
+
+    background:#00ffcc;
+
+    color:#000;
+
+    box-shadow:
+
+        0 0 15px #00ffcc,
+        0 0 25px #00ffcc;
+
+    transform:scale(1.05);
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px){
+
+    .box{
+
+        padding:25px 18px;
+
+        max-height:94vh;
+
+    }
+
+
+    .avatar{
+
+        width:110px;
+
+        height:110px;
+
+    }
+
+
+    .glitch{
+
+        font-size:30px;
+
+    }
+
+
+    .welcome{
+
+        font-size:11px;
+
+        letter-spacing:2px;
+
+    }
+
+
+    #clock{
+
+        font-size:26px;
+
+        letter-spacing:3px;
+
+    }
+
+
+    .info{
+
+        font-size:13px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     MATRIX BACKGROUND
+========================= -->
+
+<canvas id="matrix"></canvas>
+
+
+<!-- =========================
+     MAIN BOX
+========================= -->
+
+<div class="box">
+
+
+<!-- FOTO -->
+
+<img
+
+src="https://i.imgur.com/UvRsn2i.jpeg"
+
+class="avatar"
+
+alt="PADIL OFFICIAL">
+
+
+<!-- NAMA -->
+
+<h1 class="glitch">
+
+IDENTITY
+
+</h1>
+
+
+<!-- WELCOME -->
+
+<div class="welcome">
+
+WELCOME TO PADIL COMMUNITY.ID
+
+</div>
+
+
+<!-- ACCESS -->
+
+<p id="typing"></p>
+
+
+<!-- =========================
+     ONLINE SYSTEM
+========================= -->
+
+<div class="online-status">
+
+<span id="onlineDot"></span>
+
+<span id="onlineText">
+
+SYSTEM CHECKING...
+
+</span>
+
+</div>
+
+
+<!-- =========================
+     JAM DIGITAL
+========================= -->
+
+<div class="clock-box">
+
+<div class="clock-title">
+
+>>> DIGITAL SYSTEM CLOCK <<<
+
+</div>
+
+
+<div id="clock">
+
+00:00:00
+
+</div>
+
+
+<div id="date">
+
+LOADING...
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     IDENTITAS
+========================= -->
+
+<div class="info">
+
+<p>
+
+➜ NAME : PADIL OFFICIAL
+
+</p>
+
+
+<p>
+
+➜ ALAMAT : SUMATRA - PALEMBANG
+
+</p>
+
+
+<p>
+
+➜ STATUS :
+
+<span id="identityStatus">
+
+CHECKING...
+
+</span>
+
+</p>
+
+
+<p>
+
+➜ ROLE : DEVELOPER
+
+</p>
+
+
+<p>
+
+➜ SKILLS : HTML • CSS • JAVASCRIPT
+
+</p>
+
+
+<p>
+
+➜ MOTTO : online of code, one lab, one project, that's how carees are built, @padilofficial
+
+</p>
+
+</div>
+
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<button onclick="playMusic()">
+
+▶ PLAY MUSIC
+
+</button>
+
+
+<!-- =========================
+     SOCIAL
+========================= -->
+
+<div class="social">
+
+
+<a
+
+href="https://www.instagram.com/padiloffc?igsh=cW8xN2N0cXEwZGIy"
+
+target="_blank">
+
+INSTAGRAM
+
+</a>
+
+
+<a
+
+href="https://t.me/padilofficial"
+
+target="_blank">
+
+TELEGRAM
+
+</a>
+
+
+<a
+
+href="https://wa.me/message/7CO3EMYQPLWUK1"
+
+target="_blank">
+
+WHATSAPP
+
+</a>
+
+
+</div>
+
+
+<!-- =========================
+     AUDIO
+========================= -->
+
+<audio
+
+id="bgm"
+
+loop>
+
+<source
+
+src="https://www.image2url.com/r2/default/audio/1785460473819-82fa3481-134d-4a36-a807-3fca90aa1759.mp3"
+
+type="audio/mpeg">
+
+</audio>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   MATRIX EFFECT
+========================= */
+
+const canvas =
+document.getElementById("matrix");
+
+const ctx =
+canvas.getContext("2d");
+
+
+function resizeCanvas(){
+
+    canvas.width =
+    window.innerWidth;
+
+    canvas.height =
+    window.innerHeight;
+
+}
+
+
+resizeCanvas();
+
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+const letters =
+"01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+
+const size = 18;
+
+
+let cols =
+Math.floor(
+    canvas.width / size
+);
+
+
+let drops =
+Array(cols).fill(1);
+
+
+function resetMatrix(){
+
+    cols =
+    Math.floor(
+        canvas.width / size
+    );
+
+    drops =
+    Array(cols).fill(1);
+
+}
+
+
+window.addEventListener(
+    "resize",
+    resetMatrix
+);
+
+
+function draw(){
+
+    ctx.fillStyle =
+    "rgba(0,0,0,0.08)";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.fillStyle =
+    "#00ff99";
+
+    ctx.font =
+    size + "px monospace";
+
+
+    for(
+        let i = 0;
+        i < drops.length;
+        i++
+    ){
+
+        const text =
+        letters[
+            Math.floor(
+                Math.random() *
+                letters.length
+            )
+        ];
+
+
+        ctx.fillText(
+
+            text,
+
+            i * size,
+
+            drops[i] * size
+
+        );
+
+
+        if(
+
+            drops[i] * size >
+            canvas.height &&
+            Math.random() > .98
+
+        ){
+
+            drops[i] = 0;
+
+        }
+
+
+        drops[i]++;
+
+    }
+
+}
+
+
+setInterval(
+    draw,
+    35
+);
+
+
+/* =========================
+   DIGITAL CLOCK
+========================= */
+
+function updateClock(){
+
+    const now =
+    new Date();
+
+
+    const hours =
+    String(
+        now.getHours()
+    ).padStart(2,"0");
+
+
+    const minutes =
+    String(
+        now.getMinutes()
+    ).padStart(2,"0");
+
+
+    const seconds =
+    String(
+        now.getSeconds()
+    ).padStart(2,"0");
+
+
+    document.getElementById(
+        "clock"
+    ).textContent =
+
+    `${hours}:${minutes}:${seconds}`;
+
+
+    const date =
+    now.toLocaleDateString(
+
+        "id-ID",
+
+        {
+
+            weekday:"long",
+
+            day:"2-digit",
+
+            month:"long",
+
+            year:"numeric"
+
+        }
+
+    );
+
+
+    document.getElementById(
+        "date"
+    ).textContent =
+
+    date.toUpperCase();
+
+}
+
+
+updateClock();
+
+
+setInterval(
+    updateClock,
+    1000
+);
+
+
+/* =========================
+   ACCESS GRANTED
+========================= */
+
+const text =
+">>> ACCESS GRANTED...";
+
+
+let typingIndex = 0;
+
+
+function type(){
+
+    if(
+        typingIndex < text.length
+    ){
+
+        document.getElementById(
+            "typing"
+        ).innerHTML +=
+
+        text.charAt(
+            typingIndex
+        );
+
+
+        typingIndex++;
+
+
+        setTimeout(
+            type,
+            80
+        );
+
+    }
+
+}
+
+
+type();
+
+
+/* =========================
+   SYSTEM ONLINE
+========================= */
+
+const onlineDot =
+document.getElementById(
+    "onlineDot"
+);
+
+
+const onlineText =
+document.getElementById(
+    "onlineText"
+);
+
+
+const identityStatus =
+document.getElementById(
+    "identityStatus"
+);
+
+
+function updateOnlineStatus(){
+
+    if(navigator.onLine){
+
+        /* STATUS ONLINE */
+
+        onlineText.textContent =
+        "SYSTEM ONLINE";
+
+
+        onlineText.style.color =
+        "#00ffcc";
+
+
+        onlineDot.style.background =
+        "#00ffcc";
+
+
+        onlineDot.style.boxShadow =
+
+        "0 0 5px #00ffcc," +
+        "0 0 15px #00ffcc," +
+        "0 0 25px #00ffcc";
+
+
+        identityStatus.textContent =
+        "ONLINE";
+
+
+        identityStatus.style.color =
+        "#00ffcc";
+
+
+        identityStatus.style.textShadow =
+
+        "0 0 5px #00ffcc," +
+        "0 0 10px #00ffcc";
+
+
+    }else{
+
+        /* STATUS OFFLINE */
+
+        onlineText.textContent =
+        "SYSTEM OFFLINE";
+
+
+        onlineText.style.color =
+        "#ff0044";
+
+
+        onlineDot.style.background =
+        "#ff0044";
+
+
+        onlineDot.style.boxShadow =
+
+        "0 0 5px #ff0044," +
+        "0 0 15px #ff0044," +
+        "0 0 25px #ff0044";
+
+
+        identityStatus.textContent =
+        "OFFLINE";
+
+
+        identityStatus.style.color =
+        "#ff0044";
+
+
+        identityStatus.style.textShadow =
+
+        "0 0 5px #ff0044," +
+        "0 0 10px #ff0044";
+
+    }
+
+}
+
+
+/* CEK PERTAMA */
+
+updateOnlineStatus();
+
+
+/* INTERNET TERHUBUNG */
+
+window.addEventListener(
+
+    "online",
+
+    updateOnlineStatus
+
+);
+
+
+/* INTERNET TERPUTUS */
+
+window.addEventListener(
+
+    "offline",
+
+    updateOnlineStatus
+
+);
+
+
+/* =========================
+   MUSIC
+========================= */
+
+function playMusic(){
+
+    const music =
+    document.getElementById(
+        "bgm"
+    );
+
+
+    music.play().catch(
+        function(error){
+
+            console.log(
+                "Music gagal diputar:",
+                error
+            );
+
+        }
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>
